@@ -1,0 +1,310 @@
+:root {
+    --primary: #4f8cff;
+    --primary-dark: #2d5bbf;
+    --background: #f7f8fa;
+    --white: #fff;
+    --gray: #6c757d;
+    --danger: #e74c3c;
+    --success: #27ae60;
+    --border-radius: 12px;
+    --transition: 0.2s;
+    --font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background: var(--background);
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.5rem 1.5rem;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+}
+
+.brand-name {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background var(--transition), color var(--transition);
+}
+
+.nav-links li a.active,
+.nav-links li a:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--primary-dark);
+    cursor: pointer;
+}
+
+main {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.calculator-section,
+.about-section,
+.contact-section,
+.settings-section {
+    background: var(--white);
+    margin: 2rem auto;
+    padding: 2rem 2.5rem 2.5rem 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 24px rgba(79, 140, 255, 0.08);
+    max-width: 420px;
+    width: 100%;
+}
+
+.calculator-section h1,
+.about-section h1,
+.contact-section h1,
+.settings-section h1 {
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-group label {
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #d2d6dc;
+    border-radius: 7px;
+    font-size: 1rem;
+    background: #f9fafb;
+    transition: border-color var(--transition);
+    outline: none;
+    resize: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.calculate-btn {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    padding: 0.9rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition);
+    margin-top: 0.5rem;
+}
+
+.calculate-btn:hover {
+    background: var(--primary-dark);
+}
+
+.result {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+    min-height: 2.5rem;
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 1rem;
+    margin-top: 0.2rem;
+    min-height: 1.2rem;
+    text-align: center;
+}
+
+.success-message {
+    color: var(--success);
+    font-size: 1rem;
+    margin-top: 0.2rem;
+    min-height: 1.2rem;
+    text-align: center;
+}
+
+footer {
+    background: var(--white);
+    border-top: 1px solid #e3e6ed;
+    padding: 1.2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    font-size: 1rem;
+    color: var(--gray);
+}
+
+.footer-logo {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+    .calculator-section,
+    .about-section,
+    .contact-section,
+    .settings-section {
+        padding: 1.2rem 0.7rem 1.7rem 0.7rem;
+        margin: 1.2rem 0.4rem;
+        max-width: 98vw;
+    }
+    .navbar {
+        padding: 0.5rem 0.7rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        gap: 0;
+        width: 180px;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+        display: none;
+        z-index: 99;
+    }
+    .nav-links.open {
+        display: flex;
+    }
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+    .nav-links li a {
+        display: block;
+        width: 100%;
+        padding: 12px 18px;
+    }
+    .nav-toggle {
+        display: block;
+    }
+}
+body.dark {
+    --background: #181c24;
+    --white: #232733;
+    --gray: #b0b7c3;
+    --primary: #7bb0ff;
+    --primary-dark: #4f8cff;
+    color: #f0f2f7;
+}
+body.dark header,
+body.dark footer {
+    background: #232733;
+    color: #b0b7c3;
+}
+body.dark .calculator-section,
+body.dark .about-section,
+body.dark .contact-section,
+body.dark .settings-section {
+    background: #232733;
+    color: #f0f2f7;
+    box-shadow: 0 4px 24px rgba(79, 140, 255, 0.12);
+}
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .form-group textarea {
+    background: #181c24;
+    color: #f0f2f7;
+    border-color: #2d3442;
+}
+body.dark .form-group input:focus,
+body.dark .form-group select:focus,
+body.dark .form-group textarea:focus {
+    border-color: var(--primary);
+}
+body.dark .nav-links li a.active,
+body.dark .nav-links li a:hover {
+    background: var(--primary-dark);
+    color: #fff;
+}
+body.dark .footer-content {
+    color: #b0b7c3;
+}
